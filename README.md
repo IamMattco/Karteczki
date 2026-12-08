@@ -1,0 +1,43 @@
+# Karteczki
+
+Colorful notes and checklists in the macOS menu bar. SwiftUI, no dependencies.
+("Karteczki" is Polish for "little notes".)
+
+- Menu bar icon → a panel of colorful note cards
+- A note is either **text** or a **checklist**; switch in the editor and text lines turn into items and back
+- Tick items right from the list, with a progress bar
+- 5 colors, pinning, search
+- Finished checklists move to the **Done** tab on their own
+- Right-click a note: Pin / Delete
+- English and Polish, following the system language
+- Autosaves to `~/Library/Application Support/Karteczki/notes.json`, no network access
+
+## Requirements
+
+macOS 13 (Ventura) or later, with Xcode or just the Command Line Tools (`xcode-select --install`).
+
+## Build
+
+```bash
+git clone https://github.com/IamMattco/Karteczki.git
+cd Karteczki
+./build-app.sh
+mv Karteczki.app /Applications/
+open /Applications/Karteczki.app
+```
+
+Quick run without building the .app: `swift run`
+
+To start it at login: System Settings → General → Login Items → `+` → Karteczki.
+
+## Customizing
+
+Texts and languages live in `Sources/Karteczki/L10n.swift`. To try the other language without changing system settings:
+
+```bash
+swift run Karteczki -AppleLanguages '(en)'
+```
+
+## License
+
+[MIT](LICENSE)

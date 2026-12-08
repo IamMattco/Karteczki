@@ -1,0 +1,63 @@
+import Foundation
+
+/// UI strings in English and Polish, picked from the system language.
+/// Kept in code on purpose: SwiftPM resource bundles need extra steps in a
+/// hand-made .app, and this way `swift run` and `build-app.sh` behave the same.
+/// To add a language: add a case to `Lang` and an argument to `t`.
+enum L10n {
+    enum Lang: String { case en, pl }
+
+    /// First preferred system language we support, English otherwise
+    static let lang: Lang = Locale.preferredLanguages
+        .lazy
+        .compactMap { Lang(rawValue: String($0.prefix(2))) }
+        .first ?? .en
+
+    /// Locale for dates, matching the UI language
+    static let locale = Locale(identifier: lang.rawValue)
+
+    private static func t(_ en: String, _ pl: String) -> String {
+        switch lang {
+        case .en: return en
+        case .pl: return pl
+        }
+    }
+
+    // List
+    static var all: String { t("All", "Wszystkie") }
+    static var notes: String { t("Notes", "Notatki") }
+    static var lists: String { t("Lists", "Listy") }
+    static var done: String { t("Done", "Gotowe") }
+    static var searchPlaceholder: String { t("Search notes…", "Szukaj karteczek…") }
+    static func doneCount(_ n: Int) -> String { t("Done: \(n)", "Gotowe: \(n)") }
+    static var quit: String { t("Quit", "Zakończ") }
+    static var emptyNote: String { t("Empty note", "Pusta notatka") }
+    static func more(_ n: Int) -> String { t("+\(n) more", "+\(n) więcej") }
+    static var pin: String { t("Pin", "Przypnij") }
+    static var unpin: String { t("Unpin", "Odepnij") }
+    static var delete: String { t("Delete", "Usuń") }
+    static var untitled: String { t("Untitled", "Bez tytułu") }
+    static var justNow: String { t("just now", "przed chwilą") }
+
+    // Empty states
+    static var nothingFound: String { t("Nothing found", "Nic nie znaleziono") }
+    static var tryAnotherWord: String { t("Try another word.", "Spróbuj innego słowa.") }
+    static var nothingDone: String { t("Nothing finished yet", "Jeszcze nic nie ukończone") }
+    static var doneHint: String { t("Finished lists end up here.", "Ukończone listy trafią tutaj.") }
+    static var startFirst: String { t("Start with your first note", "Zacznij od pierwszej karteczki") }
+    static var startHint: String { t("Click + to add a note or a list.", "Kliknij + i dodaj notatkę albo listę.") }
+
+    // Editor
+    static var title: String { t("Title", "Tytuł") }
+    static var color: String { t("Color", "Kolor") }
+    static var text: String { t("Text", "Tekst") }
+    static var checklist: String { t("Checklist", "Checklista") }
+    static func edited(_ when: String) -> String {
+        t("Edited \(when) · saves automatically", "Edytowano \(when) · zapisuje się automatycznie")
+    }
+    static var writeSomething: String { t("Write something…", "Napisz coś…") }
+    static var progress: String { t("Progress", "Postęp") }
+    static func doneOf(_ done: Int, _ total: Int) -> String { t("\(done) of \(total)", "\(done) z \(total)") }
+    static var item: String { t("Item", "Punkt") }
+    static var addItem: String { t("Add item…", "Dodaj punkt…") }
+}
