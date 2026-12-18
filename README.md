@@ -33,7 +33,7 @@ open /Applications/Karteczki.app
 
 Quick run without building the .app: `swift run`
 
-To start it at login: System Settings → General → Login Items → `+` → Karteczki.
+To start it at login: gear icon at the bottom of the panel → **Open at login** (works for the built .app, not for `swift run`).
 
 ## Customizing
 

@@ -82,6 +82,8 @@ struct NotesListView: View {
                 .font(.system(size: 11, weight: .medium, design: .rounded))
                 .foregroundStyle(Color.white.opacity(0.45))
             Spacer()
+            SettingsMenu()
+                .padding(.trailing, 6)
             Button {
                 store.saveNow()
                 NSApp.terminate(nil)

@@ -30,6 +30,7 @@ enum L10n {
     static var done: String { t("Done", "Gotowe") }
     static var searchPlaceholder: String { t("Search notes…", "Szukaj karteczek…") }
     static func doneCount(_ n: Int) -> String { t("Done: \(n)", "Gotowe: \(n)") }
+    static var launchAtLogin: String { t("Open at login", "Uruchamiaj przy logowaniu") }
     static var quit: String { t("Quit", "Zakończ") }
     static var emptyNote: String { t("Empty note", "Pusta notatka") }
     static func more(_ n: Int) -> String { t("+\(n) more", "+\(n) więcej") }
