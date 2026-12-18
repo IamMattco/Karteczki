@@ -25,10 +25,11 @@ struct EditorView: View {
                 }
             }
 
-            TextField(L10n.title, text: note.title)
+            TextField("", text: note.title)
                 .textFieldStyle(.plain)
                 .font(.system(size: 22, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
+                .placeholder(L10n.title, when: note.wrappedValue.title.isEmpty)
 
             // Colors
             HStack(spacing: 12) {
@@ -83,7 +84,7 @@ struct EditorView: View {
                 if note.wrappedValue.body.isEmpty {
                     Text(L10n.writeSomething)
                         .font(.system(size: 13, design: .rounded))
-                        .foregroundStyle(Color.white.opacity(0.35))
+                        .foregroundStyle(Color.white.opacity(0.6))
                         .padding(.leading, 15)
                         .padding(.top, 10)
                         .allowsHitTesting(false)
@@ -115,10 +116,11 @@ struct EditorView: View {
                             CheckBox(done: item.done, colors: n.color.colors, size: 20) {
                                 $item.wrappedValue.done.toggle()
                             }
-                            TextField(L10n.item, text: $item.text)
+                            TextField("", text: $item.text)
                                 .textFieldStyle(.plain)
                                 .font(.system(size: 13, design: .rounded))
                                 .foregroundStyle(item.done ? Color.white.opacity(0.45) : Color.white)
+                                .placeholder(L10n.item, when: item.text.isEmpty)
                             Button {
                                 let itemID = item.id
                                 note.wrappedValue.items.removeAll { $0.id == itemID }
@@ -140,10 +142,11 @@ struct EditorView: View {
 
             HStack(spacing: 9) {
                 GradientPlusButton(size: 20) { addItem(note) }
-                TextField(L10n.addItem, text: $ui.newItem)
+                TextField("", text: $ui.newItem)
                     .textFieldStyle(.plain)
                     .font(.system(size: 13, design: .rounded))
                     .foregroundStyle(.white)
+                    .placeholder(L10n.addItem, when: ui.newItem.isEmpty)
                     .onSubmit { addItem(note) }
             }
         }

@@ -57,10 +57,11 @@ struct NotesListView: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(Color.white.opacity(0.5))
-            TextField(L10n.searchPlaceholder, text: $ui.search)
+            TextField("", text: $ui.search)
                 .textFieldStyle(.plain)
                 .font(.system(size: 12, design: .rounded))
                 .foregroundStyle(.white)
+                .placeholder(L10n.searchPlaceholder, when: ui.search.isEmpty)
             if !ui.search.isEmpty {
                 Button { ui.search = "" } label: {
                     Image(systemName: "xmark.circle.fill")

@@ -197,3 +197,19 @@ struct AppBadge: View {
         .shadow(color: Theme.colors[0].opacity(0.6), radius: 8)
     }
 }
+
+// MARK: - Placeholder
+
+extension View {
+    /// Light placeholder for plain text fields; the system one is too dark on the dark background.
+    func placeholder(_ text: String, when isEmpty: Bool) -> some View {
+        overlay(alignment: .leading) {
+            if isEmpty {
+                Text(text)
+                    .foregroundStyle(Color.white.opacity(0.6))
+                    .lineLimit(1)
+                    .allowsHitTesting(false)
+            }
+        }
+    }
+}
