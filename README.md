@@ -12,6 +12,7 @@ Colorful notes and checklists in the macOS menu bar. SwiftUI, no dependencies.
 - 5 colors, pinning, search
 - Finished checklists move to the **Done** tab on their own
 - Right-click a note: Pin / Delete
+- Deleted by mistake? Click **Undo** in the bar that shows up for a few seconds (or press ⌘Z)
 - English and Polish, following the system language
 - Autosaves to `~/Library/Application Support/Karteczki/notes.json`, no network access
 

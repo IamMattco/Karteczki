@@ -37,6 +37,8 @@ enum L10n {
     static var unpin: String { t("Unpin", "Odepnij") }
     static var delete: String { t("Delete", "Usuń") }
     static var untitled: String { t("Untitled", "Bez tytułu") }
+    static func deleted(_ title: String) -> String { t("Deleted \u{201C}\(title)\u{201D}", "Usunięto \u{201E}\(title)\u{201D}") }
+    static var undo: String { t("Undo", "Cofnij") }
     static var justNow: String { t("just now", "przed chwilą") }
 
     // Empty states

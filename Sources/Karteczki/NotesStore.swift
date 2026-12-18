@@ -9,6 +9,11 @@ final class NotesStore: ObservableObject {
         didSet { scheduleSave() }
     }
 
+    /// Last deleted note, kept for a few seconds so the delete can be undone
+    @Published private(set) var recentlyDeleted: Note?
+    private var deletedIndex = 0
+    private var undoWork: DispatchWorkItem?
+
     private var saveWork: DispatchWorkItem?
 
     private let fileURL: URL = {
@@ -68,7 +73,27 @@ final class NotesStore: ObservableObject {
     }
 
     func delete(_ id: UUID) {
-        notes.removeAll { $0.id == id }
+        guard let i = notes.firstIndex(where: { $0.id == id }) else { return }
+        let note = notes.remove(at: i)
+        guard !note.isEmpty else { return } // nothing worth restoring
+
+        recentlyDeleted = note
+        deletedIndex = i
+        undoWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in self?.recentlyDeleted = nil }
+        undoWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6, execute: work)
+    }
+
+    func undoDelete() {
+        guard let note = recentlyDeleted else { return }
+        notes.insert(note, at: min(deletedIndex, notes.count))
+        dismissUndo()
+    }
+
+    func dismissUndo() {
+        undoWork?.cancel()
+        recentlyDeleted = nil
     }
 
     func removeIfEmpty(_ id: UUID) {
