@@ -1,5 +1,6 @@
 import SwiftUI
 import ServiceManagement
+import AppKit
 
 final class AppSettings: ObservableObject {
     static let shared = AppSettings()
@@ -23,12 +24,24 @@ final class AppSettings: ObservableObject {
 
 /// Gear menu in the list footer
 struct SettingsMenu: View {
+    @EnvironmentObject var store: NotesStore
     @ObservedObject var settings = AppSettings.shared
+
+    private var iCloudBinding: Binding<Bool> {
+        Binding(get: { store.location == .iCloud },
+                set: { store.setLocation($0 ? .iCloud : .local) })
+    }
 
     var body: some View {
         Menu {
             Toggle(L10n.launchAtLogin, isOn: $settings.launchAtLogin)
                 .disabled(!settings.canLaunchAtLogin)
+            Toggle(L10n.storeInICloud, isOn: iCloudBinding)
+                .disabled(!NotesStore.iCloudAvailable)
+            Divider()
+            Button(L10n.showInFinder) {
+                NSWorkspace.shared.activateFileViewerSelecting([store.fileURL])
+            }
         } label: {
             Image(systemName: "gearshape")
                 .font(.system(size: 12, weight: .semibold))

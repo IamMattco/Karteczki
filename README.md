@@ -15,7 +15,8 @@ Colorful notes and checklists in the macOS menu bar. SwiftUI, no dependencies.
 - **⌥⌘K** from any app opens the panel with a new note, cursor in the title
 - Deleted by mistake? Click **Undo** in the bar that shows up for a few seconds (or press ⌘Z)
 - English and Polish, following the system language
-- Autosaves to `~/Library/Application Support/Karteczki/notes.json`, no network access
+- Autosaves to `~/Library/Application Support/Karteczki/notes.json`, the app itself makes no network calls
+- Optional iCloud Drive storage to share notes between Macs (see below)
 
 ## Requirements
 
@@ -34,6 +35,14 @@ open /Applications/Karteczki.app
 Quick run without building the .app: `swift run`
 
 To start it at login: gear icon at the bottom of the panel → **Open at login** (works for the built .app, not for `swift run`).
+
+## Notes on several Macs (iCloud Drive)
+
+Gear icon at the bottom of the panel → **Keep notes in iCloud Drive**. The notes move to `iCloud Drive/Karteczki/notes.json`; turn it on on each Mac. Notes already in iCloud Drive are merged with the ones on this Mac, nothing is lost. The first time, macOS may ask whether Karteczki can access iCloud Drive: allow it.
+
+How syncing works: iCloud Drive copies the file, Karteczki checks it every few seconds and picks up changes from the other Mac. If the same note is edited on both, the later edit wins. Avoid editing on two Macs while one of them is offline: iCloud may then keep a second copy (`notes 2.json`) instead of merging. Turning the option off copies the current notes back to the local folder.
+
+Gear → **Show notes file in Finder** shows where the file is right now.
 
 ## Customizing
 

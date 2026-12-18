@@ -31,6 +31,8 @@ enum L10n {
     static var searchPlaceholder: String { t("Search notes…", "Szukaj karteczek…") }
     static func doneCount(_ n: Int) -> String { t("Done: \(n)", "Gotowe: \(n)") }
     static var launchAtLogin: String { t("Open at login", "Uruchamiaj przy logowaniu") }
+    static var storeInICloud: String { t("Keep notes in iCloud Drive", "Trzymaj karteczki w iCloud Drive") }
+    static var showInFinder: String { t("Show notes file in Finder", "Pokaż plik z karteczkami w Finderze") }
     static var quit: String { t("Quit", "Zakończ") }
     static var emptyNote: String { t("Empty note", "Pusta notatka") }
     static func more(_ n: Int) -> String { t("+\(n) more", "+\(n) więcej") }
