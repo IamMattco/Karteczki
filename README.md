@@ -22,6 +22,16 @@ Colorful notes and checklists in the macOS menu bar. SwiftUI, no dependencies.
 
 macOS 13 (Ventura) or later, with Xcode or just the Command Line Tools (`xcode-select --install`).
 
+## Download
+
+Grab `Karteczki.zip` from the [latest release](https://github.com/IamMattco/Karteczki/releases/latest), unzip, move `Karteczki.app` to Applications. It works on Apple Silicon and Intel.
+
+The app is not notarized by Apple (that needs a paid developer account), so the first launch is blocked. Either right-click the app → **Open** → **Open**, or go to System Settings → Privacy & Security → **Open Anyway**. In Terminal the same thing is:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Karteczki.app
+```
+
 ## Build
 
 ```bash
@@ -43,6 +53,16 @@ Gear icon at the bottom of the panel → **Keep notes in iCloud Drive**. The not
 How syncing works: iCloud Drive copies the file, Karteczki checks it every few seconds and picks up changes from the other Mac. If the same note is edited on both, the later edit wins. Avoid editing on two Macs while one of them is offline: iCloud may then keep a second copy (`notes 2.json`) instead of merging. Turning the option off copies the current notes back to the local folder.
 
 Gear → **Show notes file in Finder** shows where the file is right now.
+
+## Releases
+
+Push a tag and GitHub Actions builds a universal `Karteczki.app` and attaches it to a release:
+
+```bash
+git tag v1.1.0 && git push origin v1.1.0
+```
+
+Locally: `VERSION=1.1.0 UNIVERSAL=1 ./build-app.sh`.
 
 ## Customizing
 
