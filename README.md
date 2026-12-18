@@ -1,5 +1,8 @@
 # Karteczki
 
+<img width="376" height="587" alt="image" src="https://github.com/user-attachments/assets/0681b71c-e142-4024-a894-ae2e4057ebb9" />
+
+
 Colorful notes and checklists in the macOS menu bar. SwiftUI, no dependencies.
 ("Karteczki" is Polish for "little notes".)
 
