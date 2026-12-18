@@ -4,6 +4,7 @@ struct EditorView: View {
     @EnvironmentObject var store: NotesStore
     @EnvironmentObject var ui: UIState
     let id: UUID
+    @FocusState private var titleFocused: Bool
 
     var body: some View {
         let note = store.binding(for: id)
@@ -30,6 +31,7 @@ struct EditorView: View {
                 .font(.system(size: 22, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
                 .placeholder(L10n.title, when: note.wrappedValue.title.isEmpty)
+                .focused($titleFocused)
 
             // Colors
             HStack(spacing: 12) {
@@ -70,6 +72,13 @@ struct EditorView: View {
                 .frame(maxWidth: .infinity)
         }
         .padding(16)
+        .onAppear { if n.isEmpty { focusTitle() } }
+        .onChange(of: ui.focusTitle) { _ in focusTitle() }
+    }
+
+    /// Delayed a bit: the panel has to become the key window first
+    private func focusTitle() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { titleFocused = true }
     }
 
     // MARK: - Text
