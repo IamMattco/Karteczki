@@ -15,6 +15,14 @@ struct KarteczkiApp: App {
                 .environmentObject(ui)
         }
         .menuBarExtraStyle(.window)
+
+        Window("Karteczki", id: MainWindow.id) {
+            MainWindowView()
+                .environmentObject(store)
+                .environmentObject(UIState.window)
+        }
+        .windowStyle(.hiddenTitleBar)
+        .defaultSize(width: 1000, height: 680)
     }
 }
 
@@ -54,7 +62,11 @@ enum QuickNote {
 
 /// UI state (no @State, so it also builds with just the Command Line Tools)
 final class UIState: ObservableObject {
-    static let shared = UIState()
+    static let shared = UIState()                    // menu bar panel
+    static let window = UIState(isWindow: true)      // big window
+
+    let isWindow: Bool
+    init(isWindow: Bool = false) { self.isWindow = isWindow }
 
     @Published var selected: UUID?
     @Published var filter: NoteFilter = .all

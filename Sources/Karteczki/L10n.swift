@@ -33,6 +33,9 @@ enum L10n {
     static var launchAtLogin: String { t("Open at login", "Uruchamiaj przy logowaniu") }
     static var storeInICloud: String { t("Keep notes in iCloud Drive", "Trzymaj karteczki w iCloud Drive") }
     static var showInFinder: String { t("Show notes file in Finder", "Pokaż plik z karteczkami w Finderze") }
+    static var openWindow: String { t("Open in a window", "Otwórz w oknie") }
+    static var pickNote: String { t("Pick a note", "Wybierz karteczkę") }
+    static var pickNoteHint: String { t("Or click + to start a new one.", "Albo kliknij +, żeby zacząć nową.") }
     static var quit: String { t("Quit", "Zakończ") }
     static var emptyNote: String { t("Empty note", "Pusta notatka") }
     static func more(_ n: Int) -> String { t("+\(n) more", "+\(n) więcej") }

@@ -25,7 +25,7 @@ struct NotesListView: View {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                         ForEach(notes) { note in
                             NoteCard(note: note)
-                                .onTapGesture { ui.selected = note.id }
+                                .onTapGesture { select(note.id) }
                         }
                     }
                     .padding(.vertical, 2)
@@ -46,11 +46,20 @@ struct NotesListView: View {
                     .foregroundStyle(.white)
             }
             Spacer()
+            if !ui.isWindow {
+                OpenWindowButton()
+            }
             GradientPlusButton {
                 ui.newItem = ""
-                ui.selected = store.create()
+                select(store.create())
             }
         }
+    }
+
+    /// In the window the editor sits next to the list, so drop the note we leave if it stayed empty
+    private func select(_ id: UUID) {
+        if let current = ui.selected, current != id { store.removeIfEmpty(current) }
+        ui.selected = id
     }
 
     private var searchField: some View {

@@ -6,7 +6,7 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
-            if let id = ui.selected {
+            if let id = ui.selected, store.notes.contains(where: { $0.id == id }) {
                 EditorView(id: id)
                     .transition(.move(edge: .trailing).combined(with: .opacity))
             } else {
@@ -14,20 +14,36 @@ struct RootView: View {
                     .transition(.move(edge: .leading).combined(with: .opacity))
             }
         }
-        .overlay(alignment: .bottom) {
-            if let note = store.recentlyDeleted {
-                UndoBanner(note: note)
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 44)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-            }
-        }
+        .undoBanner(bottomPadding: 44)
         .frame(width: 380, height: 590)
         .clipped()
         .background(AnimatedBackground().ignoresSafeArea())
         .environment(\.colorScheme, .dark)
         .animation(.spring(response: 0.4, dampingFraction: 0.88), value: ui.selected)
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: store.recentlyDeleted?.id)
+    }
+}
+
+struct UndoBannerOverlay: ViewModifier {
+    @EnvironmentObject var store: NotesStore
+    let bottomPadding: CGFloat
+
+    func body(content: Content) -> some View {
+        content.overlay(alignment: .bottom) {
+            if let note = store.recentlyDeleted {
+                UndoBanner(note: note)
+                    .frame(maxWidth: 360)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, bottomPadding)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+    }
+}
+
+extension View {
+    func undoBanner(bottomPadding: CGFloat) -> some View {
+        modifier(UndoBannerOverlay(bottomPadding: bottomPadding))
     }
 }
 

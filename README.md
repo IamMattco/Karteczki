@@ -7,6 +7,7 @@ Colorful notes and checklists in the macOS menu bar. SwiftUI, no dependencies.
 ("Karteczki" is Polish for "little notes".)
 
 - Menu bar icon → a panel of colorful note cards
+- Window button in the panel opens a bigger window: notes on the left, the open note on the right. While it is open, Karteczki shows in the Dock and in ⌘Tab
 - A note is either **text** or a **checklist**; switch in the editor and text lines turn into items and back
 - Tick items right from the list, with a progress bar
 - 5 colors, pinning, search
